@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="Lab2.DataAccess/Lab2.DataAccess.csproj" />
   <Project Path="Lab2.Console/Lab2.Console.csproj" />
+  <Project Path="Lab3.WebAPI/Lab3.WebAPI.csproj" />
 </Solution>

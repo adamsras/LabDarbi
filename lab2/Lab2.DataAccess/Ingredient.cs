@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 
 namespace Lab2.DataAccess;
@@ -19,6 +20,6 @@ public class Ingredient
 
     public int RecipeId { get; set; }
 
-    [Required]
-    public Recipe Recipe { get; set; } = null!;
+    [JsonIgnore]
+    public Recipe? Recipe { get; set; }
 }
