@@ -2,4 +2,6 @@
   <Project Path="Lab2.DataAccess/Lab2.DataAccess.csproj" />
   <Project Path="Lab2.Console/Lab2.Console.csproj" />
   <Project Path="Lab3.WebAPI/Lab3.WebAPI.csproj" />
+  <Project Path="Lab4.WebAPI/Lab4.WebAPI.csproj" />
+  <Project Path="Lab4.WpfRecipes/Lab4.WpfRecipes.csproj" />
 </Solution>

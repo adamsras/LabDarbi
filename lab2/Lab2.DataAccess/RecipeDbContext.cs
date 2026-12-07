@@ -11,6 +11,8 @@ public class RecipeDbContext : DbContext
 
     public RecipeDbContext() { }
 
+    public RecipeDbContext(DbContextOptions<RecipeDbContext> options) : base(options) { }
+
     public static string DatabaseFilePath
     {
         get
