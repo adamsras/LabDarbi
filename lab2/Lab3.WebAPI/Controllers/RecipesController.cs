@@ -62,7 +62,6 @@ public class RecipesController : ControllerBase
         }
     }
 
-    // 10
     [HttpGet("search")]
     public Recipe[] Search(string? name, int? maxTime, string? category)
     {

@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Lab5.RecipesData/Lab5.RecipesData.csproj" />
+  <Project Path="Lab5.RecipesMAUI/Lab5.RecipesMAUI.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>

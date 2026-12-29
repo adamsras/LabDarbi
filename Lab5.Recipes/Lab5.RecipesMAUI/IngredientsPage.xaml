@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:Lab5.RecipesMAUI.ViewModels"
+             xmlns:models="clr-namespace:Lab5.RecipesData.Models;assembly=Lab5.RecipesData"
+             x:Class="Lab5.RecipesMAUI.IngredientsPage"
+             x:DataType="viewModels:IngredientsPageViewModel"
+             Title="Sastāvdaļas">
+
+    <ContentPage.Resources>
+        <Style x:Key="ErrorLabel" TargetType="Label">
+            <Setter Property="TextColor" Value="Red" />
+            <Setter Property="FontSize" Value="12" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,Auto,*" Padding="20,10" RowSpacing="10">
+
+        <VerticalStackLayout Grid.Row="0" IsVisible="{Binding IsViewingRecipe}">
+            <Label Text="{Binding Recipe.Name}" HorizontalOptions="Center" FontAttributes="Bold" />
+            <Label Text="{Binding Recipe.Category.Name}" HorizontalOptions="Center" />
+            <Label Text="{Binding PreparationTimeText}" HorizontalOptions="Center" />
+            <Label Text="{Binding Recipe.Description}" HorizontalOptions="Center"
+                   MaxLines="3" LineBreakMode="TailTruncation" />
+            <Button Text="Labot recepti" Margin="0,10,0,0"
+                    Command="{Binding EditRecipeCommand}" />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Grid.Row="1">
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+            <Label Text="{Binding ErrorMessage}" TextColor="Red" />
+        </VerticalStackLayout>
+
+        <ScrollView Grid.Row="2" IsVisible="{Binding IsEditingRecipe}">
+            <VerticalStackLayout Spacing="2">
+                <Label Text="Nosaukums *" />
+                <Entry Text="{Binding EditName}">
+                    <Entry.Triggers>
+                        <DataTrigger TargetType="Entry" Binding="{Binding HasNameError}" Value="True">
+                            <Setter Property="BackgroundColor" Value="#FFE5E5" />
+                            <Setter Property="TextColor" Value="Black" />
+                        </DataTrigger>
+                    </Entry.Triggers>
+                </Entry>
+                <Label Text="{Binding NameError}" IsVisible="{Binding HasNameError}" Style="{StaticResource ErrorLabel}" />
+
+                <Label Text="Apraksts" />
+                <Editor Text="{Binding EditDescription}" HeightRequest="90">
+                    <Editor.Triggers>
+                        <DataTrigger TargetType="Editor" Binding="{Binding HasDescriptionError}" Value="True">
+                            <Setter Property="BackgroundColor" Value="#FFE5E5" />
+                            <Setter Property="TextColor" Value="Black" />
+                        </DataTrigger>
+                    </Editor.Triggers>
+                </Editor>
+                <Label Text="{Binding DescriptionError}" IsVisible="{Binding HasDescriptionError}" Style="{StaticResource ErrorLabel}" />
+
+                <Label Text="Pagatavošanas laiks (min) *" />
+                <Entry Text="{Binding EditPreparationTime}" Keyboard="Numeric">
+                    <Entry.Triggers>
+                        <DataTrigger TargetType="Entry" Binding="{Binding HasPreparationTimeError}" Value="True">
+                            <Setter Property="BackgroundColor" Value="#FFE5E5" />
+                            <Setter Property="TextColor" Value="Black" />
+                        </DataTrigger>
+                    </Entry.Triggers>
+                </Entry>
+                <Label Text="{Binding PreparationTimeError}" IsVisible="{Binding HasPreparationTimeError}" Style="{StaticResource ErrorLabel}" />
+
+                <Label Text="Kategorija" />
+                <Picker ItemsSource="{Binding Categories}"
+                        ItemDisplayBinding="{Binding Name, x:DataType=models:Category}"
+                        SelectedItem="{Binding EditCategory}" />
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,10,0,0">
+                    <Button Grid.Column="0" Text="Saglabāt" Command="{Binding SaveRecipeCommand}" />
+                    <Button Grid.Column="1" Text="Atcelt" Command="{Binding CancelRecipeCommand}" />
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <ScrollView Grid.Row="2" IsVisible="{Binding IsIngredientSelected}">
+            <Border Padding="10" VerticalOptions="Start">
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="{Binding SelectedIngredient.Name}" FontAttributes="Bold" />
+
+                    <!-- Augšā, lai redzams arī mazā ekrānā -->
+                    <VerticalStackLayout IsVisible="{Binding IsDeleteConfirmationVisible}"
+                                         BackgroundColor="#FFE5E5" Padding="10" Spacing="5">
+                        <Label Text="Vai tiešām dzēst šo sastāvdaļu?" TextColor="DarkRed" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <Button Grid.Column="0" Text="Jā, dzēst"
+                                    Command="{Binding ConfirmDeleteIngredientCommand}" />
+                            <Button Grid.Column="1" Text="Nē"
+                                    Command="{Binding CancelDeleteIngredientCommand}" />
+                        </Grid>
+                    </VerticalStackLayout>
+
+                    <Label Text="Nosaukums *" />
+                    <Entry Text="{Binding EditIngredientName}">
+                        <Entry.Triggers>
+                            <DataTrigger TargetType="Entry" Binding="{Binding HasIngredientNameError}" Value="True">
+                                <Setter Property="BackgroundColor" Value="#FFE5E5" />
+                                <Setter Property="TextColor" Value="Black" />
+                            </DataTrigger>
+                        </Entry.Triggers>
+                    </Entry>
+                    <Label Text="{Binding IngredientNameError}" IsVisible="{Binding HasIngredientNameError}" Style="{StaticResource ErrorLabel}" />
+
+                    <Label Text="Daudzums *" />
+                    <Entry Text="{Binding EditQuantity}" Keyboard="Numeric">
+                        <Entry.Triggers>
+                            <DataTrigger TargetType="Entry" Binding="{Binding HasQuantityError}" Value="True">
+                                <Setter Property="BackgroundColor" Value="#FFE5E5" />
+                                <Setter Property="TextColor" Value="Black" />
+                            </DataTrigger>
+                        </Entry.Triggers>
+                    </Entry>
+                    <Label Text="{Binding QuantityError}" IsVisible="{Binding HasQuantityError}" Style="{StaticResource ErrorLabel}" />
+
+                    <Label Text="Mērvienība *" />
+                    <Entry Text="{Binding EditUnit}">
+                        <Entry.Triggers>
+                            <DataTrigger TargetType="Entry" Binding="{Binding HasUnitError}" Value="True">
+                                <Setter Property="BackgroundColor" Value="#FFE5E5" />
+                                <Setter Property="TextColor" Value="Black" />
+                            </DataTrigger>
+                        </Entry.Triggers>
+                    </Entry>
+                    <Label Text="{Binding UnitError}" IsVisible="{Binding HasUnitError}" Style="{StaticResource ErrorLabel}" />
+
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10" Margin="0,10,0,0">
+                        <Button Grid.Column="0" Text="Saglabāt" Command="{Binding SaveIngredientCommand}" />
+                        <Button Grid.Column="1" Text="Atcelt" Command="{Binding CancelIngredientCommand}" />
+                        <Button Grid.Column="2" Text="Dzēst" BackgroundColor="DarkRed" TextColor="White"
+                                Command="{Binding DeleteIngredientCommand}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </ScrollView>
+
+        <CollectionView Grid.Row="2"
+                        IsVisible="{Binding IsIngredientListVisible}"
+                        ItemsSource="{Binding Ingredients}"
+                        SelectionMode="Single"
+                        SelectedItem="{Binding SelectedIngredient}">
+            <CollectionView.EmptyView>
+                <Label Text="Sastāvdaļu nav." HorizontalOptions="Center" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Ingredient">
+                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" Padding="10">
+                        <Label Grid.Column="0" Text="{Binding Name}" />
+                        <Label Grid.Column="1" Text="{Binding Quantity, StringFormat='{0:0.##}'}" FontAttributes="Bold" />
+                        <Label Grid.Column="2" Text="{Binding Unit}" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

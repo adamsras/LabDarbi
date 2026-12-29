@@ -20,7 +20,6 @@ public class IngredientsController : ControllerBase
         return _db.Ingredients.FirstOrDefault(i => i.Id == id);
     }
 
-    // 1 receptes sast.
     [HttpGet("recipe/{recipeId}")]
     public Ingredient[] GetRecipeIngredients(int recipeId)
     {
@@ -66,7 +65,6 @@ public class IngredientsController : ControllerBase
         }
     }
 
-    // 10
     [HttpGet("search")]
     public Ingredient[] Search(string? name, string? unit)
     {

@@ -13,6 +13,7 @@ public class Recipe
     [StringLength(2000)]
     public string? Description { get; set; }
 
+    [Range(0, 1440)]
     public int PreparationTimeMinutes { get; set; }
 
     public int? CategoryId { get; set; }

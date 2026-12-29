@@ -12,6 +12,7 @@ builder.Services.AddOpenApi();
 builder.Services.AddDbContext<RecipeDbContext>();
 builder.Services.AddScoped<IRecipeRepository, RecipeRepositoryService>();
 builder.Services.AddScoped<ICategoryRepository, CategoryRepositoryService>();
+builder.Services.AddScoped<IIngredientRepository, IngredientRepositoryService>();
 
 var app = builder.Build();
 

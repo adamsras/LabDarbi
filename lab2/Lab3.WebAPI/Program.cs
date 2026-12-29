@@ -5,14 +5,13 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
-// int, ne int|string (Swagger UI)
+// Lai Swagger rāda int, nevis int|string
 builder.Services.ConfigureHttpJsonOptions(o =>
     o.SerializerOptions.NumberHandling = JsonNumberHandling.Strict);
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
-// DB
 using (var db = new RecipeDbContext())
     db.Database.Migrate();
 

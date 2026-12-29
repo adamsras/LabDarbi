@@ -46,7 +46,7 @@ public class CategoriesController : ControllerBase
         }
     }
 
-    // receptes paliek, CategoryId = null
+    // Receptes paliek bez kategorijas
     [HttpDelete("{id}")]
     public void DeleteCategory(int id)
     {
